@@ -1,52 +1,73 @@
+# Sticker Smash
+
+A small Expo app: pick a photo, put an emoji sticker on it, drag the sticker around, double-tap it
+to make it bigger, then save the picture to your photos (or download it on the web).
+
+Built in 2025 while following the official [Expo tutorial](https://docs.expo.dev/tutorial/introduction/).
 Optimized for desktop web.
 
-# Welcome to your Expo app 👋
+**Live:** https://sticker-smash-reactnative.vercel.app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Stack
 
-## Get started
+Expo SDK 58, React Native 0.88, Expo Router (tabs), Reanimated 4 and Gesture Handler for the
+sticker, `react-native-view-shot` + `expo-media-library` to save on phones, `dom-to-image` on the web.
 
-1. Install dependencies
+## Run it
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Node 22.13 or newer.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start          # press w for the web, or scan the QR code with a development build
+npm test                # Jest + React Native Testing Library
+npm run lint
+npm run typecheck
+npm run build:web       # static web export in dist/ (what Vercel serves)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Project layout
 
-## Learn more
+```
+app/                 screens (Expo Router): (tabs)/index, (tabs)/about, +not-found
+components/          buttons, image viewer, sticker picker, draggable sticker
+constants/           colors, photo size, sticker list
+lib/saveImage.ts     save on iOS/Android (capture + media library)
+lib/saveImage.web.ts save on the web (render to JPEG + download)
+__tests__/           tests
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Changelog
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2026-12-15: upgrade, clean-up, bug fixes and tests
 
-## Join the community
+**Upgrade**
+- Expo SDK 53 → 58 (React Native 0.79 → 0.88, React 19.3, Reanimated 3 → 4, Gesture Handler 3,
+  Expo Router 58). `saveToLibraryAsync` now throws in SDK 58, so saving uses `Asset.create`.
 
-Join our community of developers creating universal apps.
+**Bug fixes**
+- Double-tapping the sticker did nothing: a fixed width/height after the animated style overrode it.
+- The sticker was placed with a hard-coded `top: -350`, which put it off the photo on some screens;
+  it now starts in the photo's top-left corner.
+- The screen asked for the photo library permission on every render, on every platform. Permission is
+  now asked only when saving, and "no permission" shows a message instead of failing silently.
+- "Use this photo" did nothing; it now lets you add stickers to the default photo.
+- Saving showed nothing when it failed; it now says so. Alerts use `Alert` on phones
+  (`alert()` doesn't exist there).
+- The not-found screen used an invalid `name` prop, and `GestureHandlerRootView` wrapped only one
+  screen instead of the app.
+- The About tab only said "About screen"; it now explains the app. Inactive tab labels were almost
+  invisible on the dark background.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Clean-up and refactor**
+- Removed the Expo template leftovers: unused packages (`expo-blur`, `expo-haptics`, `expo-symbols`,
+  `expo-web-browser`, `react-native-webview`, `expo-dev-client`, direct React Navigation packages),
+  the React logos, the SpaceMono font and the `reset-project` script that no longer existed.
+- Saving is split into `lib/saveImage.ts` and `lib/saveImage.web.ts` (Expo picks the right file per
+  platform) instead of a `Platform.OS` branch with casts.
+- Shared colors and sizes in `constants/`, sticker list as a constant instead of state, typed refs,
+  accessibility labels on every button.
+
+**Tests**
+- 8 Jest tests: choosing a photo, cancelling, "Use this photo", adding and resetting a sticker,
+  saving (success, no permission, error) and the native save helper.

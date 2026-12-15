@@ -1,15 +1,16 @@
 import { Link, Stack } from "expo-router";
 import { StyleSheet, View } from "react-native";
+import { colors } from "@/constants/theme";
 
-export default function Index() {
+export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen name="not-found" options={{ title: "Not found" }} />
-      <View
-        style={styles.container}
-      >
-        <Link href="/" style={styles.button}>Go back to home screen!</Link>
-      </View >
+      <Stack.Screen options={{ title: "Oops! Not Found" }} />
+      <View style={styles.container}>
+        <Link href="/" style={styles.button}>
+          Go back to the home screen!
+        </Link>
+      </View>
     </>
   );
 }
@@ -19,11 +20,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#25292e"
+    backgroundColor: colors.background,
   },
   button: {
-    fontSize: 14,
+    fontSize: 20,
     textDecorationLine: "underline",
-    color: "#fff",
-  }
-})
+    color: colors.text,
+  },
+});
