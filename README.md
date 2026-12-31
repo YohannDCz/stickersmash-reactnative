@@ -8,6 +8,38 @@ Optimized for desktop web.
 
 **Live:** https://sticker-smash-reactnative.vercel.app
 
+## Design
+
+Choosing a photo, picking a sticker and editing, on each screen size.
+
+<p align="center">
+  <img src="docs/screenshots/responsive.jpg" alt="Sticker Smash on desktop, tablet and phone" width="100%">
+</p>
+
+### Desktop
+
+<p align="center">
+  <img src="docs/screenshots/desktop-1.jpg" alt="Sticker Smash, desktop: Choosing a photo" width="32%">
+  <img src="docs/screenshots/desktop-2.jpg" alt="Sticker Smash, desktop: Sticker picker" width="32%">
+  <img src="docs/screenshots/desktop-3.jpg" alt="Sticker Smash, desktop: Editing" width="32%">
+</p>
+
+### Tablet
+
+<p align="center">
+  <img src="docs/screenshots/tablet-1.jpg" alt="Sticker Smash, tablet: Choosing a photo" width="24%">
+  <img src="docs/screenshots/tablet-2.jpg" alt="Sticker Smash, tablet: Sticker picker" width="24%">
+  <img src="docs/screenshots/tablet-3.jpg" alt="Sticker Smash, tablet: Editing" width="24%">
+</p>
+
+### Mobile
+
+<p align="center">
+  <img src="docs/screenshots/mobile-1.jpg" alt="Sticker Smash, mobile: Choosing a photo" width="19%">
+  <img src="docs/screenshots/mobile-2.jpg" alt="Sticker Smash, mobile: Sticker picker" width="19%">
+  <img src="docs/screenshots/mobile-3.jpg" alt="Sticker Smash, mobile: Editing" width="19%">
+</p>
+
 ## Stack
 
 Expo SDK 58, React Native 0.88, Expo Router (tabs), Reanimated 4 and Gesture Handler for the
